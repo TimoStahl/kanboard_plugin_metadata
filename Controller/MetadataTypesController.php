@@ -33,6 +33,12 @@ class MetadataTypesController extends BaseController
                 $beauty_name = $this->beautyName($values['human_name']);
                 $values['machine_name'] = $machine_name;
                 $values['beauty_name'] = $beauty_name;
+                // Ensure column_number is present and cast to integer (default to 1)
+                if (!isset($values['column_number']) || !in_array($values['column_number'], ['1','2','3'], true)) {
+                    $values['column_number'] = 1;
+                } else {
+                    $values['column_number'] = (int) $values['column_number'];
+                }
                 $type_id = $this->db->table(MetadataTypeModel::TABLE)->persist($values);
                 if ($type_id) {
                     $this->flash->success(t('Metadata type created successfully.'));
@@ -73,6 +79,12 @@ class MetadataTypesController extends BaseController
                 $beauty_name = $this->beautyName($values['human_name']);
                 $values['machine_name'] = $machine_name;
                 $values['beauty_name'] = $beauty_name;
+                // Normalize column_number for updates as well
+                if (!isset($values['column_number']) || !in_array($values['column_number'], ['1','2','3'], true)) {
+                    $values['column_number'] = 1;
+                } else {
+                    $values['column_number'] = (int) $values['column_number'];
+                }
                 $check = $this->metadataTypeModel->checkName($values['human_name'], $values['id']);
                 if ($check) {
                     $this->db->table(MetadataTypeModel::TABLE)
@@ -84,7 +96,8 @@ class MetadataTypesController extends BaseController
                         'data_type' => $values['data_type'],
                         'attached_to' => $values['attached_to'],
                         'footer_inc' => $values['footer_inc'],
-                        'options' => $values['options']
+                        'options' => $values['options'],
+                        'column_number' => $values['column_number']
                         ]);
                     $table = 'task_has_metadata';
                     $this->db->table(MetadataExtendModel::TABLE)
@@ -150,7 +163,12 @@ class MetadataTypesController extends BaseController
     private function createMachineName($human_name = '')
     {
         $machine_name = strtolower($human_name);
-        // Remove special characters (remove the below line to support non latin characters)
+        // Try to transliterate Unicode characters to ASCII where possible
+        // Then remove any remaining non-ascii characters to produce a safe machine name
+        $transliterated = @iconv('UTF-8', 'ASCII//TRANSLIT', $machine_name);
+        if ($transliterated !== false) {
+            $machine_name = $transliterated;
+        }
         $machine_name = preg_replace('/[^a-z0-9_\s-]/', '', $machine_name);
         // Cleanup multiple dashes or whitespaces
         $machine_name = preg_replace('/[\s-]+/', ' ', $machine_name);
@@ -178,8 +196,8 @@ class MetadataTypesController extends BaseController
     
     private function fixHumanName($human_name = '')
     {
-        // Remove special characters (remove the below line to support non latin characters)
-        $human_name = preg_replace('/[^A-Za-z0-9_\s-]/', '', $human_name);
+        // Allow Unicode letters (so Chinese and other scripts are kept), numbers, underscore, whitespace and hyphen
+        $human_name = preg_replace('/[^\p{L}0-9_\s-]/u', '', $human_name);
         // Cleanup multiple dashes or whitespaces
         $human_name = preg_replace('/[\s-]+/', ' ', $human_name);
         // Replace whitespaces with underscores

@@ -9,7 +9,7 @@ use Kanboard\Model\TaskFinderModel;
 use Kanboard\Plugin\MetaMagik\Model\MetadataTypeModel;
 
 /**
- * Custom Field Numeric Total Analytic Distribution
+ * 自定义字段数值总和分析分布
  *
  * @package  MetaMagik
  * @author   Craig Crosby
@@ -102,7 +102,7 @@ class CustomFieldAnalytics extends Base
     }
     
     /**
-     * Get date range of tasks created 
+     * 获取在指定日期范围内创建的任务
      *
      * @access private
      * @param  integer $project_id

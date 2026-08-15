@@ -22,16 +22,16 @@
     <?= $this->form->label(t('Type'), 'data_type') ?>
     <?= $this->form->select('data_type', [
         ''        => '--',
-        'text'    => 'Text',
-        'textarea'    => 'Text Area',
-        'list'    => 'Dropdown List',
-        'radio'   => 'Radio List',
-        'check'   => 'Checkbox Group',
-        'users'   => 'User List',
-        'table'   => 'Key-value from DB',
-        'columneqcriteria'   => 'Column from DB, based on equals Criteria',
-        'number'  => 'Number',
-        'date'  => 'Date',
+        'text'    => t('Text'),
+        'textarea'    => t('Text Area'),
+        'list'    => t('Dropdown List'),
+        'radio'   => t('Radio List'),
+        'check'   => t('Checkbox Group'),
+        'users'   => t('User List'),
+        'table'   => t('Key-value from DB'),
+        'columneqcriteria'   => t('Column from DB, based on equals Criteria'),
+        'number'  => t('Number'),
+        'date'  => t('Date'),
     ], $values, $errors, ['required']) ?>
     
     <?= $this->form->label(t('Options'), 'options') ?>

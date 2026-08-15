@@ -10,16 +10,16 @@ use Kanboard\Filter\BaseFilter;
 use PicoDb\Database;
 
 /**
- * Class Metadata Field Filter
+ * 元数据字段过滤器类
  * 
- * author Craig Crosby
+ * 作者 Craig Crosby
  *
  */
 class MetaFieldFilter extends BaseFilter implements FilterInterface
 {
     const TABLE = 'task_has_metadata';
     /**
-     * Database object
+     * 数据库对象
      *
      * @access private
      * @var Database
@@ -27,7 +27,7 @@ class MetaFieldFilter extends BaseFilter implements FilterInterface
     private $db;
 
     /**
-     * Get search attribute
+     * 获取搜索属性
      *
      * @access public
      * @return string[]
@@ -38,7 +38,7 @@ class MetaFieldFilter extends BaseFilter implements FilterInterface
     }
 
     /**
-     * Set database object
+     * 设置数据库对象
      *
      * @access public
      * @param  Database $db
@@ -51,7 +51,7 @@ class MetaFieldFilter extends BaseFilter implements FilterInterface
     }
 
     /**
-     * Apply filter
+     * 应用过滤器
      *
      * @access public
      * @return FilterInterface

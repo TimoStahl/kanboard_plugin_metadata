@@ -6,7 +6,7 @@ use Kanboard\Controller\BaseController;
 use Kanboard\Plugin\MetaMagik\Export\MetaTaskExport;
 
 /**
- * Export Controller
+ * 导出控制器
  *
  * @package  Kanboard\Controller
  * @author Craig Crosby
@@ -14,7 +14,7 @@ use Kanboard\Plugin\MetaMagik\Export\MetaTaskExport;
 class NewExportController extends BaseController
 {
     /**
-     * Common export method
+     * 通用导出方法
      *
      * @access private
      * @param  string $model
@@ -52,7 +52,7 @@ class NewExportController extends BaseController
     }
 
     /**
-     * Task export
+     * 任务导出
      *
      * @access public
      */
@@ -62,7 +62,7 @@ class NewExportController extends BaseController
     }
 
     /**
-     * Subtask export
+     * 子任务导出
      *
      * @access public
      */
@@ -72,7 +72,7 @@ class NewExportController extends BaseController
     }
 
     /**
-     * Daily project summary export
+     * 每日项目摘要导出
      *
      * @access public
      */
@@ -106,7 +106,7 @@ class NewExportController extends BaseController
     }
 
     /**
-     * Transition export
+     * 转换导出（任务流转）
      *
      * @access public
      */

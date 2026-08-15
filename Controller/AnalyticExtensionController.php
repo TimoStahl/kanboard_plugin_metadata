@@ -8,7 +8,7 @@ use Kanboard\Plugin\MetaMagik\Analytics\CustomFieldAnalytics;
 use Kanboard\Controller\BaseController;
 
 /**
- * Custom Field Analytic Controller
+ * 自定义字段分析控制器
  *
  * @package  MetaMagik
  * @author   Craig Crosby
@@ -16,7 +16,7 @@ use Kanboard\Controller\BaseController;
 class AnalyticExtensionController extends BaseController
 {
     /**
-     * Show custom field values as distribution graph
+     * 显示自定义字段数值的分布图（无时间范围）
      *
      * @access public
      */
@@ -32,7 +32,7 @@ class AnalyticExtensionController extends BaseController
         )));
     }
     /**
-     * Show custom field values as distribution graph with range
+     * 显示带时间范围的自定义字段数值分布图
      *
      * @access public
      */

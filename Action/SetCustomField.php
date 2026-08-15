@@ -10,7 +10,7 @@ use Kanboard\Controller\BaseController;
 class SetCustomField extends Base
 {
     /**
-     * Set Custom Field on Column Move
+     * 当列移动时设置自定义字段的值
      *
      * @access public
      * @return string
@@ -21,7 +21,7 @@ class SetCustomField extends Base
     }
 
     /**
-     * Get the list of compatible events
+     * 获取兼容的事件列表
      *
      * @access public
      * @return array
@@ -34,7 +34,7 @@ class SetCustomField extends Base
     }
 
     /**
-     * Get the required parameter for the action (defined by the user)
+     * 获取该动作需要的参数（由用户定义）
      *
      * @access public
      * @return array
@@ -49,7 +49,7 @@ class SetCustomField extends Base
     }
 
     /**
-     * Get the required parameter for the event
+     * 获取该事件需要的参数
      *
      * @access public
      * @return string[]
@@ -66,11 +66,11 @@ class SetCustomField extends Base
     }
 
     /**
-     * Execute the action (assign the given user)
+     * 执行动作（根据事件设置自定义字段值）
      *
      * @access public
-     * @param  array   $data   Event data dictionary
-     * @return bool            True if the action was executed or false when not executed
+     * @param  array   $data   事件数据字典
+     * @return bool            成功执行返回 true，否则返回 false
      */
     public function doAction(array $data)
     {
@@ -83,10 +83,10 @@ class SetCustomField extends Base
     }
 
     /**
-     * Check if the event data meet the action condition
+     * 检查事件数据是否满足动作条件
      *
      * @access public
-     * @param  array   $data   Event data dictionary
+     * @param  array   $data   事件数据字典
      * @return bool
      */
     public function hasRequiredCondition(array $data)

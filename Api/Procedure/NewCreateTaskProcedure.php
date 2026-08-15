@@ -13,7 +13,7 @@ use Kanboard\Validator\TaskValidator;
 
 
 /**
- * CreateTask bypass Meta API controller
+ * CreateTask 跳过 Meta 的 API 控制器
  *
  * @package  Kanboard\Plugin\MetaMagik
  * @author   Craig Crosby

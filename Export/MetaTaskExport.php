@@ -13,20 +13,20 @@ use Kanboard\Model\TaskMetadataModel;
 use Kanboard\Plugin\MetaMagik\Model\MetadataTypeModel;
 
 /**
- * Task Export
+ * 任务导出
  * 
- * author Craig Crosby
+ * 作者 Craig Crosby
  *
  */
 class MetaTaskExport extends Base
 {
     /**
-     * Fetch tasks and return the prepared CSV
+     * 获取任务并返回准备好的 CSV 数据
      *
      * @access public
-     * @param  integer $project_id Project id
-     * @param  mixed   $from       Start date (timestamp or user formatted date)
-     * @param  mixed   $to         End date (timestamp or user formatted date)
+     * @param  integer $project_id 项目 ID
+     * @param  mixed   $from       开始日期（时间戳或用户格式化日期）
+     * @param  mixed   $to         结束日期（时间戳或用户格式化日期）
      * @return array
      */
      public function export($project_id, $from, $to)
@@ -60,12 +60,12 @@ class MetaTaskExport extends Base
     }
 
     /**
-     * Get the list of tasks for a given project and date range
+     * 获取指定项目和日期范围内的任务列表
      *
      * @access protected
-     * @param  integer $project_id Project id
-     * @param  mixed   $from       Start date (timestamp or user formatted date)
-     * @param  mixed   $to         End date (timestamp or user formatted date)
+     * @param  integer $project_id 项目 ID
+     * @param  mixed   $from       开始日期（时间戳或用户格式化日期）
+     * @param  mixed   $to         结束日期（时间戳或用户格式化日期）
      * @return array
      */
     protected function getTasks($project_id, $from, $to)
@@ -118,7 +118,7 @@ class MetaTaskExport extends Base
     }
 
     /**
-     * Format the output of a task array
+     * 格式化任务数组的输出
      *
      * @access protected
      * @param  array  $task
@@ -157,7 +157,7 @@ class MetaTaskExport extends Base
     }
     
     /**
-    * Making sure missing fields are accounted for
+    * 确保缺失的自定义字段已被补位
     */
     
     protected function findMissingFields($task_id, $project_id)
@@ -189,7 +189,7 @@ class MetaTaskExport extends Base
         
 
     /**
-     * Get column titles
+     * 获取导出表头列名
      *
      * @access protected
      * @return string[]

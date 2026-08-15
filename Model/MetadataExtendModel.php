@@ -5,7 +5,7 @@ namespace Kanboard\Plugin\MetaMagik\Model;
 use Kanboard\Model\MetadataModel;
 
 /**
- * Task Metadata
+ * 任务元数据模型扩展
  *
  * @package  Kanboard\Model
  * @author   Frederic Guillot
@@ -14,7 +14,7 @@ class MetadataExtendModel extends MetadataModel
 {
     const TABLE = 'task_has_metadata';
     /**
-     * Get the table
+     * 获取表名
      *
      * @abstract
      * @access protected
@@ -26,7 +26,7 @@ class MetadataExtendModel extends MetadataModel
     }
 
     /**
-     * Define the entity key
+     * 定义实体键（字段名）
      *
      * @access protected
      * @return string

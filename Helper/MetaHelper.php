@@ -8,9 +8,9 @@ use Kanboard\Model\TaskFinderModel;
 
 
 /**
- * Meta helper
+ * 元数据辅助工具
  * 
- * author Craig Crosby
+ * 作者 Craig Crosby
  *
  */
 class MetaHelper extends Base
@@ -18,7 +18,7 @@ class MetaHelper extends Base
     
     private function beautyName($human_name = '')
     {
-        // Replace underscores with whitespaces
+        // 将下划线替换为空格
         $beauty_name = preg_replace('/_/', ' ', $human_name);
 
         return $beauty_name;
